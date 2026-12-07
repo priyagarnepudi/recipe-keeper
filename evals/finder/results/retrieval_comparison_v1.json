@@ -1,0 +1,1706 @@
+{
+  "experiment_version": "retrieval-comparison-v1",
+  "dataset_version": "finder-dev-v1",
+  "created_at": "2026-12-04T22:00:26.636991-08:00",
+  "dataset_sha256": "479507885fc0070d2959db8ed0d4dd054e900ff3fef8cbf2a8bfed10bcfa14a1",
+  "production_matching_sha256": "70d5ff16764fd24bbc193d2bcabc211a2d831624f9af9b92ea6efdf507b07360",
+  "comparison_source_sha256": "a67871a8c64220e1463c24fe8420f18aefa37a878d8b25a3e8203e2de09ba3c2",
+  "dataset_snapshot": {
+    "cases": [
+      {
+        "id": "reported-pantry",
+        "purpose": "Typo, reviewed ingredients, text-only recipes and partial fallback",
+        "request": "ggs, tomatoes, onions, cottage cheese, pasta",
+        "pantry": [
+          "ggs",
+          "tomatoes",
+          "onions",
+          "cottage cheese",
+          "pasta"
+        ],
+        "expected": [
+          "eggs",
+          "curry",
+          "pasta",
+          "salad"
+        ],
+        "assume_basics": false,
+        "max_missing": 3,
+        "states": {
+          "eggs": {
+            "available": [],
+            "possible": [
+              "eggs"
+            ]
+          },
+          "pasta": {
+            "available": [],
+            "possible": [
+              "banza rigatoni pasta",
+              "blended cottage cheese"
+            ]
+          }
+        }
+      },
+      {
+        "id": "plural-alias",
+        "purpose": "Equivalent ingredient names",
+        "request": "I have garbanzo beans and onion",
+        "pantry": [
+          "garbanzo beans",
+          "onion"
+        ],
+        "expected": [
+          "salad"
+        ],
+        "assume_basics": false,
+        "max_missing": 3,
+        "states": {
+          "salad": {
+            "available": [
+              "chickpeas",
+              "onions"
+            ],
+            "missing": []
+          }
+        }
+      },
+      {
+        "id": "missing-ingredient",
+        "purpose": "Show the ingredient still needed",
+        "request": "I have chickpeas",
+        "pantry": [
+          "chickpeas"
+        ],
+        "expected": [
+          "salad"
+        ],
+        "assume_basics": false,
+        "max_missing": 3,
+        "states": {
+          "salad": {
+            "available": [
+              "chickpeas"
+            ],
+            "missing": [
+              "onions"
+            ]
+          }
+        }
+      },
+      {
+        "id": "negation",
+        "purpose": "Do not treat negated ingredients as available",
+        "request": "I have chickpeas, but no onions or eggs",
+        "pantry": [
+          "chickpeas"
+        ],
+        "expected": [
+          "salad"
+        ],
+        "assume_basics": false,
+        "max_missing": 3,
+        "states": {
+          "salad": {
+            "missing": [
+              "onions"
+            ]
+          }
+        }
+      },
+      {
+        "id": "fresh-not-paste",
+        "purpose": "Tomatoes do not supply tomato paste or canned tomatoes",
+        "request": "I have tomatoes",
+        "pantry": [
+          "tomatoes"
+        ],
+        "expected": [
+          "curry"
+        ],
+        "assume_basics": false,
+        "max_missing": 3,
+        "states": {}
+      },
+      {
+        "id": "explicit-paste",
+        "purpose": "An explicitly named ingredient form does match",
+        "request": "I have tomato paste",
+        "pantry": [
+          "tomato paste"
+        ],
+        "expected": [
+          "paste",
+          "pasta"
+        ],
+        "assume_basics": false,
+        "max_missing": 3,
+        "states": {
+          "paste": {
+            "available": [
+              "tomato paste"
+            ]
+          }
+        }
+      },
+      {
+        "id": "notes-not-ingredients",
+        "purpose": "Ignore eggs in preparation notes and eggplant substrings",
+        "request": "I have eggs",
+        "pantry": [
+          "eggs"
+        ],
+        "expected": [
+          "eggs",
+          "curry"
+        ],
+        "assume_basics": false,
+        "max_missing": 3,
+        "states": {}
+      },
+      {
+        "id": "no-overlap",
+        "purpose": "Do not invent a recipe when there is no overlap",
+        "request": "I have blueberries",
+        "pantry": [
+          "blueberries"
+        ],
+        "expected": [],
+        "assume_basics": false,
+        "max_missing": 3,
+        "states": {}
+      },
+      {
+        "id": "basics-not-a-meal",
+        "purpose": "Assumed staples alone must not trigger recommendations",
+        "request": "I have blueberries",
+        "pantry": [
+          "blueberries"
+        ],
+        "expected": [],
+        "assume_basics": true,
+        "max_missing": 3,
+        "states": {}
+      },
+      {
+        "id": "above-limit",
+        "purpose": "Partial candidates remain visible above the preferred limit",
+        "request": "I have cottage cheese",
+        "pantry": [
+          "cottage cheese"
+        ],
+        "expected": [
+          "pasta"
+        ],
+        "assume_basics": false,
+        "max_missing": 0,
+        "states": {
+          "pasta": {
+            "available": [],
+            "possible": [
+              "blended cottage cheese"
+            ]
+          }
+        }
+      }
+    ],
+    "recipes": {
+      "eggs": {
+        "title": "Scrambled eggs",
+        "id": "0a905438-76ae-51ef-8e71-1dc78b64f12a",
+        "created_at": "2026-01-01T00:00:00Z",
+        "images": [
+          "/images/eval-placeholder.png"
+        ],
+        "content": {
+          "title": "Scrambled eggs",
+          "servings": null,
+          "ingredients": [
+            "eggs",
+            "salt",
+            "butter or oil"
+          ],
+          "structured_ingredients": [
+            {
+              "original_text": "eggs",
+              "name": "eggs",
+              "quantity": "1",
+              "quantity_max": null,
+              "unit": null,
+              "preparation": null,
+              "needs_review": true,
+              "review_note": null
+            },
+            {
+              "original_text": "salt",
+              "name": "salt",
+              "quantity": "1",
+              "quantity_max": null,
+              "unit": null,
+              "preparation": null,
+              "needs_review": true,
+              "review_note": null
+            },
+            {
+              "original_text": "butter or oil",
+              "name": "butter or oil",
+              "quantity": "1",
+              "quantity_max": null,
+              "unit": null,
+              "preparation": null,
+              "needs_review": true,
+              "review_note": null
+            }
+          ],
+          "instructions": [
+            "Sample instructions for evaluation only."
+          ],
+          "cuisine": null,
+          "tags": [],
+          "warnings": []
+        }
+      },
+      "curry": {
+        "title": "Egg Curry",
+        "id": "4c173858-af60-57f4-a0c1-5ba2ae28cf47",
+        "created_at": "2026-01-01T00:00:00Z",
+        "images": [
+          "/images/eval-placeholder.png"
+        ],
+        "content": {
+          "title": "Egg Curry",
+          "servings": null,
+          "ingredients": [
+            "eggs",
+            "tomatoes",
+            "ginger",
+            "garlic",
+            "yogurt",
+            "cumin"
+          ],
+          "structured_ingredients": [],
+          "instructions": [
+            "Sample instructions for evaluation only."
+          ],
+          "cuisine": null,
+          "tags": [],
+          "warnings": []
+        }
+      },
+      "pasta": {
+        "title": "High Protein Pasta",
+        "id": "157639de-ffdf-5bdd-bf0f-7c3a619b6b85",
+        "created_at": "2026-01-01T00:00:00Z",
+        "images": [
+          "/images/eval-placeholder.png"
+        ],
+        "content": {
+          "title": "High Protein Pasta",
+          "servings": null,
+          "ingredients": [
+            "banza rigatoni pasta",
+            "blended cottage cheese",
+            "tomato paste",
+            "cream cheese",
+            "pasta water",
+            "parsley, to top the pasta with"
+          ],
+          "structured_ingredients": [],
+          "instructions": [
+            "Sample instructions for evaluation only."
+          ],
+          "cuisine": null,
+          "tags": [],
+          "warnings": []
+        }
+      },
+      "salad": {
+        "title": "Chickpea salad",
+        "id": "b5bf5556-317f-5c11-be63-984b81e40f6b",
+        "created_at": "2026-01-01T00:00:00Z",
+        "images": [
+          "/images/eval-placeholder.png"
+        ],
+        "content": {
+          "title": "Chickpea salad",
+          "servings": null,
+          "ingredients": [
+            "chickpeas",
+            "onions"
+          ],
+          "structured_ingredients": [
+            {
+              "original_text": "chickpeas",
+              "name": "chickpeas",
+              "quantity": "1",
+              "quantity_max": null,
+              "unit": null,
+              "preparation": null,
+              "needs_review": false,
+              "review_note": null
+            },
+            {
+              "original_text": "onions",
+              "name": "onions",
+              "quantity": "1",
+              "quantity_max": null,
+              "unit": null,
+              "preparation": null,
+              "needs_review": false,
+              "review_note": null
+            }
+          ],
+          "instructions": [
+            "Sample instructions for evaluation only."
+          ],
+          "cuisine": null,
+          "tags": [],
+          "warnings": []
+        }
+      },
+      "paste": {
+        "title": "Tomato paste dip",
+        "id": "aeed343c-eaea-5286-bc9f-96b0c9fa2fab",
+        "created_at": "2026-01-01T00:00:00Z",
+        "images": [
+          "/images/eval-placeholder.png"
+        ],
+        "content": {
+          "title": "Tomato paste dip",
+          "servings": null,
+          "ingredients": [
+            "tomato paste"
+          ],
+          "structured_ingredients": [
+            {
+              "original_text": "tomato paste",
+              "name": "tomato paste",
+              "quantity": "1",
+              "quantity_max": null,
+              "unit": null,
+              "preparation": null,
+              "needs_review": false,
+              "review_note": null
+            }
+          ],
+          "instructions": [
+            "Sample instructions for evaluation only."
+          ],
+          "cuisine": null,
+          "tags": [],
+          "warnings": []
+        }
+      },
+      "canned": {
+        "title": "Canned tomato soup",
+        "id": "64db455d-c629-5551-b814-bd4c157a41d1",
+        "created_at": "2026-01-01T00:00:00Z",
+        "images": [
+          "/images/eval-placeholder.png"
+        ],
+        "content": {
+          "title": "Canned tomato soup",
+          "servings": null,
+          "ingredients": [
+            "canned tomatoes"
+          ],
+          "structured_ingredients": [
+            {
+              "original_text": "canned tomatoes",
+              "name": "canned tomatoes",
+              "quantity": "1",
+              "quantity_max": null,
+              "unit": null,
+              "preparation": null,
+              "needs_review": false,
+              "review_note": null
+            }
+          ],
+          "instructions": [
+            "Sample instructions for evaluation only."
+          ],
+          "cuisine": null,
+          "tags": [],
+          "warnings": []
+        }
+      },
+      "eggplant": {
+        "title": "Eggplant bake",
+        "id": "9355b301-20b3-5e09-b373-d68fa66884a7",
+        "created_at": "2026-01-01T00:00:00Z",
+        "images": [
+          "/images/eval-placeholder.png"
+        ],
+        "content": {
+          "title": "Eggplant bake",
+          "servings": null,
+          "ingredients": [
+            "eggplant"
+          ],
+          "structured_ingredients": [
+            {
+              "original_text": "eggplant",
+              "name": "eggplant",
+              "quantity": "1",
+              "quantity_max": null,
+              "unit": null,
+              "preparation": null,
+              "needs_review": false,
+              "review_note": null
+            }
+          ],
+          "instructions": [
+            "Sample instructions for evaluation only."
+          ],
+          "cuisine": null,
+          "tags": [],
+          "warnings": []
+        }
+      },
+      "notes": {
+        "title": "Spice mix",
+        "id": "0220424d-b4c6-5eea-b2a9-e86ba97d4b84",
+        "created_at": "2026-01-01T00:00:00Z",
+        "images": [
+          "/images/eval-placeholder.png"
+        ],
+        "content": {
+          "title": "Spice mix",
+          "servings": null,
+          "ingredients": [
+            "turmeric (for frying eggs)"
+          ],
+          "structured_ingredients": [],
+          "instructions": [
+            "Sample instructions for evaluation only."
+          ],
+          "cuisine": null,
+          "tags": [],
+          "warnings": []
+        }
+      }
+    }
+  },
+  "methods": {
+    "exact": {
+      "summary": {
+        "cases": 10,
+        "full_check_passes": 7,
+        "exact_recipe_set_passes": 7,
+        "expected_recipe_occurrences": 13,
+        "returned_recipe_occurrences": 9,
+        "found_expected": 9,
+        "missed_expected": 4,
+        "unexpected_recipes": 0,
+        "micro_recall_at_5": 0.6923076923076923,
+        "micro_precision_at_5": 1.0,
+        "mean_recall_at_5": 0.6875
+      },
+      "results": [
+        {
+          "case_id": "reported-pantry",
+          "expected": [
+            "eggs",
+            "curry",
+            "pasta",
+            "salad"
+          ],
+          "actual": [
+            {
+              "key": "salad",
+              "recipe_id": "b5bf5556-317f-5c11-be63-984b81e40f6b",
+              "title": "Chickpea salad",
+              "available": [
+                "onions"
+              ],
+              "missing": [
+                "chickpeas"
+              ],
+              "possible": [],
+              "uncertain": [],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            },
+            {
+              "key": "curry",
+              "recipe_id": "4c173858-af60-57f4-a0c1-5ba2ae28cf47",
+              "title": "Egg Curry",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "tomatoes"
+              ],
+              "uncertain": [
+                "eggs",
+                "ginger",
+                "garlic",
+                "yogurt",
+                "cumin"
+              ],
+              "assumed": [],
+              "text_only": true,
+              "beyond_limit": true
+            }
+          ],
+          "scores": {
+            "passed": false,
+            "checks": {
+              "expected_recipe_set": false,
+              "eggs.available": false,
+              "eggs.possible": false,
+              "pasta.available": false,
+              "pasta.possible": false
+            },
+            "recall_at_5": 0.5,
+            "precision_at_5": 1.0,
+            "missing_expected": [
+              "eggs",
+              "pasta"
+            ],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "plural-alias",
+          "expected": [
+            "salad"
+          ],
+          "actual": [],
+          "scores": {
+            "passed": false,
+            "checks": {
+              "expected_recipe_set": false,
+              "salad.available": false,
+              "salad.missing": false
+            },
+            "recall_at_5": 0.0,
+            "precision_at_5": 0.0,
+            "missing_expected": [
+              "salad"
+            ],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "missing-ingredient",
+          "expected": [
+            "salad"
+          ],
+          "actual": [
+            {
+              "key": "salad",
+              "recipe_id": "b5bf5556-317f-5c11-be63-984b81e40f6b",
+              "title": "Chickpea salad",
+              "available": [
+                "chickpeas"
+              ],
+              "missing": [
+                "onions"
+              ],
+              "possible": [],
+              "uncertain": [],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true,
+              "salad.available": true,
+              "salad.missing": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "negation",
+          "expected": [
+            "salad"
+          ],
+          "actual": [
+            {
+              "key": "salad",
+              "recipe_id": "b5bf5556-317f-5c11-be63-984b81e40f6b",
+              "title": "Chickpea salad",
+              "available": [
+                "chickpeas"
+              ],
+              "missing": [
+                "onions"
+              ],
+              "possible": [],
+              "uncertain": [],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true,
+              "salad.missing": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "fresh-not-paste",
+          "expected": [
+            "curry"
+          ],
+          "actual": [
+            {
+              "key": "curry",
+              "recipe_id": "4c173858-af60-57f4-a0c1-5ba2ae28cf47",
+              "title": "Egg Curry",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "tomatoes"
+              ],
+              "uncertain": [
+                "eggs",
+                "ginger",
+                "garlic",
+                "yogurt",
+                "cumin"
+              ],
+              "assumed": [],
+              "text_only": true,
+              "beyond_limit": true
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "explicit-paste",
+          "expected": [
+            "paste",
+            "pasta"
+          ],
+          "actual": [
+            {
+              "key": "paste",
+              "recipe_id": "aeed343c-eaea-5286-bc9f-96b0c9fa2fab",
+              "title": "Tomato paste dip",
+              "available": [
+                "tomato paste"
+              ],
+              "missing": [],
+              "possible": [],
+              "uncertain": [],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            },
+            {
+              "key": "pasta",
+              "recipe_id": "157639de-ffdf-5bdd-bf0f-7c3a619b6b85",
+              "title": "High Protein Pasta",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "tomato paste"
+              ],
+              "uncertain": [
+                "banza rigatoni pasta",
+                "blended cottage cheese",
+                "cream cheese",
+                "pasta water",
+                "parsley, to top the pasta with"
+              ],
+              "assumed": [],
+              "text_only": true,
+              "beyond_limit": true
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true,
+              "paste.available": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "notes-not-ingredients",
+          "expected": [
+            "eggs",
+            "curry"
+          ],
+          "actual": [
+            {
+              "key": "eggs",
+              "recipe_id": "0a905438-76ae-51ef-8e71-1dc78b64f12a",
+              "title": "Scrambled eggs",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "eggs"
+              ],
+              "uncertain": [
+                "salt",
+                "butter or oil"
+              ],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            },
+            {
+              "key": "curry",
+              "recipe_id": "4c173858-af60-57f4-a0c1-5ba2ae28cf47",
+              "title": "Egg Curry",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "eggs"
+              ],
+              "uncertain": [
+                "tomatoes",
+                "ginger",
+                "garlic",
+                "yogurt",
+                "cumin"
+              ],
+              "assumed": [],
+              "text_only": true,
+              "beyond_limit": true
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "no-overlap",
+          "expected": [],
+          "actual": [],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true
+            },
+            "recall_at_5": null,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "basics-not-a-meal",
+          "expected": [],
+          "actual": [],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true
+            },
+            "recall_at_5": null,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "above-limit",
+          "expected": [
+            "pasta"
+          ],
+          "actual": [],
+          "scores": {
+            "passed": false,
+            "checks": {
+              "expected_recipe_set": false,
+              "pasta.available": false,
+              "pasta.possible": false
+            },
+            "recall_at_5": 0.0,
+            "precision_at_5": 0.0,
+            "missing_expected": [
+              "pasta"
+            ],
+            "unexpected": []
+          }
+        }
+      ]
+    },
+    "aliases_only": {
+      "summary": {
+        "cases": 10,
+        "full_check_passes": 8,
+        "exact_recipe_set_passes": 8,
+        "expected_recipe_occurrences": 13,
+        "returned_recipe_occurrences": 11,
+        "found_expected": 11,
+        "missed_expected": 2,
+        "unexpected_recipes": 0,
+        "micro_recall_at_5": 0.8461538461538461,
+        "micro_precision_at_5": 1.0,
+        "mean_recall_at_5": 0.84375
+      },
+      "results": [
+        {
+          "case_id": "reported-pantry",
+          "expected": [
+            "eggs",
+            "curry",
+            "pasta",
+            "salad"
+          ],
+          "actual": [
+            {
+              "key": "salad",
+              "recipe_id": "b5bf5556-317f-5c11-be63-984b81e40f6b",
+              "title": "Chickpea salad",
+              "available": [
+                "onions"
+              ],
+              "missing": [
+                "chickpeas"
+              ],
+              "possible": [],
+              "uncertain": [],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            },
+            {
+              "key": "eggs",
+              "recipe_id": "0a905438-76ae-51ef-8e71-1dc78b64f12a",
+              "title": "Scrambled eggs",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "eggs"
+              ],
+              "uncertain": [
+                "salt",
+                "butter or oil"
+              ],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            },
+            {
+              "key": "curry",
+              "recipe_id": "4c173858-af60-57f4-a0c1-5ba2ae28cf47",
+              "title": "Egg Curry",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "eggs",
+                "tomatoes"
+              ],
+              "uncertain": [
+                "ginger",
+                "garlic",
+                "yogurt",
+                "cumin"
+              ],
+              "assumed": [],
+              "text_only": true,
+              "beyond_limit": true
+            }
+          ],
+          "scores": {
+            "passed": false,
+            "checks": {
+              "expected_recipe_set": false,
+              "eggs.available": true,
+              "eggs.possible": true,
+              "pasta.available": false,
+              "pasta.possible": false
+            },
+            "recall_at_5": 0.75,
+            "precision_at_5": 1.0,
+            "missing_expected": [
+              "pasta"
+            ],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "plural-alias",
+          "expected": [
+            "salad"
+          ],
+          "actual": [
+            {
+              "key": "salad",
+              "recipe_id": "b5bf5556-317f-5c11-be63-984b81e40f6b",
+              "title": "Chickpea salad",
+              "available": [
+                "chickpeas",
+                "onions"
+              ],
+              "missing": [],
+              "possible": [],
+              "uncertain": [],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true,
+              "salad.available": true,
+              "salad.missing": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "missing-ingredient",
+          "expected": [
+            "salad"
+          ],
+          "actual": [
+            {
+              "key": "salad",
+              "recipe_id": "b5bf5556-317f-5c11-be63-984b81e40f6b",
+              "title": "Chickpea salad",
+              "available": [
+                "chickpeas"
+              ],
+              "missing": [
+                "onions"
+              ],
+              "possible": [],
+              "uncertain": [],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true,
+              "salad.available": true,
+              "salad.missing": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "negation",
+          "expected": [
+            "salad"
+          ],
+          "actual": [
+            {
+              "key": "salad",
+              "recipe_id": "b5bf5556-317f-5c11-be63-984b81e40f6b",
+              "title": "Chickpea salad",
+              "available": [
+                "chickpeas"
+              ],
+              "missing": [
+                "onions"
+              ],
+              "possible": [],
+              "uncertain": [],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true,
+              "salad.missing": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "fresh-not-paste",
+          "expected": [
+            "curry"
+          ],
+          "actual": [
+            {
+              "key": "curry",
+              "recipe_id": "4c173858-af60-57f4-a0c1-5ba2ae28cf47",
+              "title": "Egg Curry",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "tomatoes"
+              ],
+              "uncertain": [
+                "eggs",
+                "ginger",
+                "garlic",
+                "yogurt",
+                "cumin"
+              ],
+              "assumed": [],
+              "text_only": true,
+              "beyond_limit": true
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "explicit-paste",
+          "expected": [
+            "paste",
+            "pasta"
+          ],
+          "actual": [
+            {
+              "key": "paste",
+              "recipe_id": "aeed343c-eaea-5286-bc9f-96b0c9fa2fab",
+              "title": "Tomato paste dip",
+              "available": [
+                "tomato paste"
+              ],
+              "missing": [],
+              "possible": [],
+              "uncertain": [],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            },
+            {
+              "key": "pasta",
+              "recipe_id": "157639de-ffdf-5bdd-bf0f-7c3a619b6b85",
+              "title": "High Protein Pasta",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "tomato paste"
+              ],
+              "uncertain": [
+                "banza rigatoni pasta",
+                "blended cottage cheese",
+                "cream cheese",
+                "pasta water",
+                "parsley, to top the pasta with"
+              ],
+              "assumed": [],
+              "text_only": true,
+              "beyond_limit": true
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true,
+              "paste.available": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "notes-not-ingredients",
+          "expected": [
+            "eggs",
+            "curry"
+          ],
+          "actual": [
+            {
+              "key": "eggs",
+              "recipe_id": "0a905438-76ae-51ef-8e71-1dc78b64f12a",
+              "title": "Scrambled eggs",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "eggs"
+              ],
+              "uncertain": [
+                "salt",
+                "butter or oil"
+              ],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            },
+            {
+              "key": "curry",
+              "recipe_id": "4c173858-af60-57f4-a0c1-5ba2ae28cf47",
+              "title": "Egg Curry",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "eggs"
+              ],
+              "uncertain": [
+                "tomatoes",
+                "ginger",
+                "garlic",
+                "yogurt",
+                "cumin"
+              ],
+              "assumed": [],
+              "text_only": true,
+              "beyond_limit": true
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "no-overlap",
+          "expected": [],
+          "actual": [],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true
+            },
+            "recall_at_5": null,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "basics-not-a-meal",
+          "expected": [],
+          "actual": [],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true
+            },
+            "recall_at_5": null,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "above-limit",
+          "expected": [
+            "pasta"
+          ],
+          "actual": [],
+          "scores": {
+            "passed": false,
+            "checks": {
+              "expected_recipe_set": false,
+              "pasta.available": false,
+              "pasta.possible": false
+            },
+            "recall_at_5": 0.0,
+            "precision_at_5": 0.0,
+            "missing_expected": [
+              "pasta"
+            ],
+            "unexpected": []
+          }
+        }
+      ]
+    },
+    "current": {
+      "summary": {
+        "cases": 10,
+        "full_check_passes": 10,
+        "exact_recipe_set_passes": 10,
+        "expected_recipe_occurrences": 13,
+        "returned_recipe_occurrences": 13,
+        "found_expected": 13,
+        "missed_expected": 0,
+        "unexpected_recipes": 0,
+        "micro_recall_at_5": 1.0,
+        "micro_precision_at_5": 1.0,
+        "mean_recall_at_5": 1.0
+      },
+      "results": [
+        {
+          "case_id": "reported-pantry",
+          "expected": [
+            "eggs",
+            "curry",
+            "pasta",
+            "salad"
+          ],
+          "actual": [
+            {
+              "key": "salad",
+              "recipe_id": "b5bf5556-317f-5c11-be63-984b81e40f6b",
+              "title": "Chickpea salad",
+              "available": [
+                "onions"
+              ],
+              "missing": [
+                "chickpeas"
+              ],
+              "possible": [],
+              "uncertain": [],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            },
+            {
+              "key": "eggs",
+              "recipe_id": "0a905438-76ae-51ef-8e71-1dc78b64f12a",
+              "title": "Scrambled eggs",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "eggs"
+              ],
+              "uncertain": [
+                "salt",
+                "butter or oil"
+              ],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            },
+            {
+              "key": "curry",
+              "recipe_id": "4c173858-af60-57f4-a0c1-5ba2ae28cf47",
+              "title": "Egg Curry",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "eggs",
+                "tomatoes"
+              ],
+              "uncertain": [
+                "ginger",
+                "garlic",
+                "yogurt",
+                "cumin"
+              ],
+              "assumed": [],
+              "text_only": true,
+              "beyond_limit": true
+            },
+            {
+              "key": "pasta",
+              "recipe_id": "157639de-ffdf-5bdd-bf0f-7c3a619b6b85",
+              "title": "High Protein Pasta",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "banza rigatoni pasta",
+                "blended cottage cheese"
+              ],
+              "uncertain": [
+                "tomato paste",
+                "cream cheese",
+                "pasta water",
+                "parsley, to top the pasta with"
+              ],
+              "assumed": [],
+              "text_only": true,
+              "beyond_limit": true
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true,
+              "eggs.available": true,
+              "eggs.possible": true,
+              "pasta.available": true,
+              "pasta.possible": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "plural-alias",
+          "expected": [
+            "salad"
+          ],
+          "actual": [
+            {
+              "key": "salad",
+              "recipe_id": "b5bf5556-317f-5c11-be63-984b81e40f6b",
+              "title": "Chickpea salad",
+              "available": [
+                "chickpeas",
+                "onions"
+              ],
+              "missing": [],
+              "possible": [],
+              "uncertain": [],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true,
+              "salad.available": true,
+              "salad.missing": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "missing-ingredient",
+          "expected": [
+            "salad"
+          ],
+          "actual": [
+            {
+              "key": "salad",
+              "recipe_id": "b5bf5556-317f-5c11-be63-984b81e40f6b",
+              "title": "Chickpea salad",
+              "available": [
+                "chickpeas"
+              ],
+              "missing": [
+                "onions"
+              ],
+              "possible": [],
+              "uncertain": [],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true,
+              "salad.available": true,
+              "salad.missing": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "negation",
+          "expected": [
+            "salad"
+          ],
+          "actual": [
+            {
+              "key": "salad",
+              "recipe_id": "b5bf5556-317f-5c11-be63-984b81e40f6b",
+              "title": "Chickpea salad",
+              "available": [
+                "chickpeas"
+              ],
+              "missing": [
+                "onions"
+              ],
+              "possible": [],
+              "uncertain": [],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true,
+              "salad.missing": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "fresh-not-paste",
+          "expected": [
+            "curry"
+          ],
+          "actual": [
+            {
+              "key": "curry",
+              "recipe_id": "4c173858-af60-57f4-a0c1-5ba2ae28cf47",
+              "title": "Egg Curry",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "tomatoes"
+              ],
+              "uncertain": [
+                "eggs",
+                "ginger",
+                "garlic",
+                "yogurt",
+                "cumin"
+              ],
+              "assumed": [],
+              "text_only": true,
+              "beyond_limit": true
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "explicit-paste",
+          "expected": [
+            "paste",
+            "pasta"
+          ],
+          "actual": [
+            {
+              "key": "paste",
+              "recipe_id": "aeed343c-eaea-5286-bc9f-96b0c9fa2fab",
+              "title": "Tomato paste dip",
+              "available": [
+                "tomato paste"
+              ],
+              "missing": [],
+              "possible": [],
+              "uncertain": [],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            },
+            {
+              "key": "pasta",
+              "recipe_id": "157639de-ffdf-5bdd-bf0f-7c3a619b6b85",
+              "title": "High Protein Pasta",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "tomato paste"
+              ],
+              "uncertain": [
+                "banza rigatoni pasta",
+                "blended cottage cheese",
+                "cream cheese",
+                "pasta water",
+                "parsley, to top the pasta with"
+              ],
+              "assumed": [],
+              "text_only": true,
+              "beyond_limit": true
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true,
+              "paste.available": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "notes-not-ingredients",
+          "expected": [
+            "eggs",
+            "curry"
+          ],
+          "actual": [
+            {
+              "key": "eggs",
+              "recipe_id": "0a905438-76ae-51ef-8e71-1dc78b64f12a",
+              "title": "Scrambled eggs",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "eggs"
+              ],
+              "uncertain": [
+                "salt",
+                "butter or oil"
+              ],
+              "assumed": [],
+              "text_only": false,
+              "beyond_limit": false
+            },
+            {
+              "key": "curry",
+              "recipe_id": "4c173858-af60-57f4-a0c1-5ba2ae28cf47",
+              "title": "Egg Curry",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "eggs"
+              ],
+              "uncertain": [
+                "tomatoes",
+                "ginger",
+                "garlic",
+                "yogurt",
+                "cumin"
+              ],
+              "assumed": [],
+              "text_only": true,
+              "beyond_limit": true
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "no-overlap",
+          "expected": [],
+          "actual": [],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true
+            },
+            "recall_at_5": null,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "basics-not-a-meal",
+          "expected": [],
+          "actual": [],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true
+            },
+            "recall_at_5": null,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        },
+        {
+          "case_id": "above-limit",
+          "expected": [
+            "pasta"
+          ],
+          "actual": [
+            {
+              "key": "pasta",
+              "recipe_id": "157639de-ffdf-5bdd-bf0f-7c3a619b6b85",
+              "title": "High Protein Pasta",
+              "available": [],
+              "missing": [],
+              "possible": [
+                "blended cottage cheese"
+              ],
+              "uncertain": [
+                "banza rigatoni pasta",
+                "tomato paste",
+                "cream cheese",
+                "pasta water",
+                "parsley, to top the pasta with"
+              ],
+              "assumed": [],
+              "text_only": true,
+              "beyond_limit": true
+            }
+          ],
+          "scores": {
+            "passed": true,
+            "checks": {
+              "expected_recipe_set": true,
+              "pasta.available": true,
+              "pasta.possible": true
+            },
+            "recall_at_5": 1.0,
+            "precision_at_5": 1.0,
+            "missing_expected": [],
+            "unexpected": []
+          }
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Development set used during implementation, not held out.",
+    "Known pantry inputs bypass model interpretation, including negation.",
+    "Eight sample recipes and ten cases; no latency, OCR, dietary or quantity-sufficiency evaluation.",
+    "Top-five membership is assessed; ordering within relevant results is not separately scored.",
+    "Literal baselines require full original-line equality for unstructured recipes; current matching additionally parses ingredient heads."
+  ]
+}
