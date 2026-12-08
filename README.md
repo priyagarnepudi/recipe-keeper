@@ -5,10 +5,23 @@ cook or buy. Recipe Keeper turns grouped screenshots into a reviewed recipe libr
 finds dishes from pantry ingredients, proposes weekly meals and prepares a shopping
 list that distinguishes purchases from ingredients already on hand.
 
-For example, save eggs, tomatoes, onions, cottage cheese and pasta as pantry names,
-find partial recipe matches, then ask for three dinners in empty weekly slots.
-Review the proposal and grocery requirements before saving. Name-only pantry
-entries do not establish that you have enough stock; quantities need checking.
+**Project evidence** · [Quick start](#quick-start) · [Testing](#testing) ·
+[Evaluation results](#evaluations) · [Monitoring](#monitoring) · [Self-evaluation](#self-evaluation)
+
+## Demo
+
+This screenshot replays a recorded live-model evaluation in the Streamlit meal
+planner using the four sample recipes. The request was “Suggest three different
+dinners on empty days. Use saved recipes and preview groceries.” The agent proposed
+cottage cheese pasta, tomato pasta and chickpea spinach skillet. The grocery preview
+listed cooked chickpeas, spinach and olive oil to buy.
+
+![Streamlit replay showing the request, the agent's reply and three proposed dinners](docs/images/meal-planning-demo.png)
+
+The run passed all five planning checks. The app's local monitoring panel recorded
+10.843 seconds, 6,793 input tokens, 475 output tokens and six calls across four tools.
+View the [local monitoring screenshot](docs/images/planning-activity.png) and
+[recorded evaluation results](docs/EVALUATION_RESULTS.md) without an API key.
 
 ## Features
 
@@ -284,3 +297,19 @@ guarantees. Suggestions use saved recipes, not web search. Voice, durable chat,
 scaling, stock consumption, leftovers, deployment and sign-in remain future work.
 The older Word architecture document is a December 2 snapshot; this README describes
 the current planning workflow.
+
+## Self-evaluation
+
+- **Application and testing.** The reviewed recipe library, meal planner and grocery
+  preview work together. All 139 offline tests passed, including coverage for
+  exact grocery calculations, stale proposals and explicit confirmation before saving.
+- **Agent quality.** Matching passed 10/10 fixed cases, and all three live planning
+  cases passed. These development cases leave reliability on new recipes and
+  ambiguous requests unmeasured. The independent extraction judge supports human
+  comparison, but some verdicts fail quote validation and are excluded from agreement.
+  The next evaluation priority is to fix that failure and rerun the judge on a fresh
+  labeled extraction set. [Extraction judge workflow](evals/README.md#llm-judge-recipe-judge-v2)
+- **Monitoring.** Local records made planning status, latency, tool activity and
+  usage inspectable. The Logfire smoke check completed an SDK flush. Remote dashboard
+  visibility still needs verification in a signed-in Logfire session.
+  [Monitoring verification](docs/MONITORING.md)
